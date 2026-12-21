@@ -5,7 +5,8 @@ import {gunzipSync} from 'node:zlib'
 
 // O dpkg precisa receber cada diretório antes dos arquivos que ficam nele.
 test('o pacote Debian inclui as pastas e permissões de execução',()=>{
-  const deb=readFileSync('release/jesus-lyrics_0.1.0_amd64.deb')
+  const {version}=JSON.parse(readFileSync('package.json','utf8'))
+  const deb=readFileSync(process.env.JL_DEB||'release/jesus-lyrics_'+version+'_amd64.deb')
   assert.equal(deb.toString('ascii',0,8),'!<arch>\n')
   let offset=8
   while(offset<deb.length){
@@ -15,7 +16,7 @@ test('o pacote Debian inclui as pastas e permissões de execução',()=>{
     offset+=60
     if(name.replace(/\/$/,'')==='data.tar.gz'){
       const tar=gunzipSync(deb.subarray(offset,offset+size))
-      const dirs=new Set([''])
+      const dirs=new Set(['','.'])
       const executables=new Set<string>()
       for(let p=0;p<tar.length&&tar[p];){
         const path=tar.toString('utf8',p,p+100).split('\0')[0].replace(/^\.\//,'').replace(/\/$/,'')

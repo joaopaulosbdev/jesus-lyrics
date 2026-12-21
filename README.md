@@ -171,7 +171,9 @@ Com o servidor ativo, copie **URL do OBS** e adicione uma [Fonte de navegador](h
 
 O texto aparece na faixa inferior com fundo transparente. A fonte não possui controles e só recebe o texto público. Limpar, ativar a tela preta ou reproduzir mídia remove a legenda. O fundo do tema, as notas de palco e a tradução privada não são enviados. Com a perda da conexão, a fonte apaga o texto e tenta reconectar.
 
-## Instaladores 0.1.0
+## Instaladores
+
+Baixe o [Jesus Lyrics para Windows x64 e Debian amd64](https://github.com/joaopaulosbdev/jesus-lyrics/releases/latest). Antes de atualizar, salve uma cópia da biblioteca e feche o programa. Os pacotes são distribuídos sem assinatura digital. Confira a soma SHA-256 publicada com cada versão.
 
 A pasta [release](./release/) contém a documentação e os [hashes](./release/SHA256SUMS.txt) dos instaladores originais da versão 0.1.0. Os instaladores ficam fora do repositório. Para gerar um pacote com o código atual, siga as instruções de [execução](#executar) e use `npm run tauri build` no sistema de destino.
 

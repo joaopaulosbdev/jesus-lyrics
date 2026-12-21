@@ -1,0 +1,48 @@
+name: Pacote Debian 12
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  debian:
+    runs-on: ubuntu-24.04
+    container: rust:bookworm
+    timeout-minutes: 40
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      CARGO_PROFILE_RELEASE_STRIP: debuginfo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+      - name: Instalar bibliotecas e ferramentas de teste
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libxdo-dev librsvg2-dev patchelf xvfb xauth xdotool dbus-x11 fonts-dejavu-core sqlite3
+      - name: Compilar aplicativo e serviço local
+        run: |
+          npm ci --no-audit --no-fund
+          npm run network:build
+          npm run check
+          cargo build --manifest-path src-tauri/Cargo.toml --release --locked --features tauri/custom-protocol
+      - name: Montar pacote
+        run: |
+          bash packaging/debian.sh
+          node --test packaging/linux.spec.ts
+      - name: Instalar, abrir e remover no ambiente de teste
+        run: |
+          dpkg -i release/*.deb
+          dpkg -V jesus-lyrics
+          '/usr/lib/Jesus Lyrics/network-runtime/node' --version
+          xvfb-run -a dbus-run-session -- bash packaging/check-debian.sh
+          dpkg -r jesus-lyrics
+          test ! -e /usr/bin/jesus-lyrics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jesus-lyrics-debian-amd64
+          path: release/*.deb
+          if-no-files-found: error
+          compression-level: 0
