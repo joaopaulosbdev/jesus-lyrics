@@ -1,0 +1,62 @@
+name: Validar instalador Windows
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: ID do instalador na release
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 da compilação local
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Baixar e conferir instalador do repositório
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ inputs.asset }}
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          if ($env:ASSET -notmatch '^[0-9]+$' -or $env:SHA256 -notmatch '^[0-9a-f]{64}$') { throw 'Entrada inválida' }
+          $url = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/releases/assets/$env:ASSET"
+          Invoke-WebRequest $url -Headers @{Authorization="Bearer $env:GH_TOKEN"; Accept='application/octet-stream'} -OutFile setup.exe
+          if ((Get-FileHash setup.exe).Hash -ne $env:SHA256) { throw 'Arquivo divergente' }
+          (Get-Item setup.exe).VersionInfo | Format-List ProductName, ProductVersion
+      - name: Instalar, abrir e desinstalar
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:LOCALAPPDATA 'Jesus Lyrics'
+          $exe = Join-Path $folder 'jesus-lyrics.exe'
+          if (Test-Path -LiteralPath $folder) { throw 'O ambiente de teste deve estar vazio' }
+          $installer = Start-Process .\setup.exe -WindowStyle Hidden -ArgumentList '/S' -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw 'Erro de instalação' }
+          if ((Get-Item $exe).VersionInfo.ProductVersion -ne (Get-Item setup.exe).VersionInfo.ProductVersion) { throw 'Versão divergente' }
+          & "$folder\network-runtime\node.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'Node indisponível' }
+          foreach ($file in 'public\remote.html','public\obs.html','server.cjs','AVISOS.txt') {
+            if (!(Test-Path -LiteralPath "$folder\network-runtime\$file")) { throw "Recurso ausente $file" }
+          }
+          $app = Start-Process $exe -WindowStyle Hidden -PassThru
+          for ($i=0; $i -lt 40; $i++) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw 'O aplicativo foi encerrado' }
+            if ($app.MainWindowTitle -eq 'Jesus Lyrics') { break }
+          }
+          if (!$app.Responding -or $app.MainWindowTitle -ne 'Jesus Lyrics') { throw 'A janela não abriu' }
+          $db = Join-Path $env:APPDATA 'app.jesuslyrics.desktop\library.sqlite3'
+          if (!(Test-Path -LiteralPath $db)) { throw 'A biblioteca não foi iniciada' }
+          Start-Sleep -Seconds 4
+          $null = $app.CloseMainWindow()
+          if (!$app.WaitForExit(20000)) { throw 'O programa não encerrou' }
+          $uninstaller = Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
+          if ($uninstaller.ExitCode -ne 0 -or (Test-Path $exe) -or !(Test-Path $db)) { throw 'Falha na remoção ou preservação da biblioteca' }
+          Write-Output 'Instalação e remoção concluídas com a biblioteca preservada.'
