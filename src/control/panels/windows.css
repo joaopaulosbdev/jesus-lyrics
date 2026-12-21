@@ -1,0 +1,44 @@
+.dock-head button.detach,.output h2 button.detach {
+  padding:5px;flex:none;background:transparent;color:#aaaec5;border:0
+}
+.dock-head button.detach svg,.output h2 button.detach svg {width:16px;height:16px;color:inherit}
+.dock-head button.detach:hover,.output h2 button.detach:hover {background:#34354a;color:white}
+.home .output>h2 {gap:6px}
+.home .output>h2 .output-state {white-space:nowrap}
+@container(max-width:375px){
+  .home .output>h2>svg {display:none}
+  .home .output>h2 {font-size:13px;gap:3px}
+  .home .output>h2 .output-state {font-size:11px;padding-inline:5px}
+}
+.external-panel {display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr);background:#15161e}
+.external-panel>* {min-width:0;min-height:0}
+.external-bar {display:flex;align-items:center;justify-content:space-between;padding:9px 16px;
+  border-bottom:1px solid #343646;background:#1b1c29;color:var(--accent-text)}
+.external-bar button {font-size:13px;padding:7px 10px}
+.external-lyrics {display:grid;grid-template-columns:minmax(250px,38%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.external-lyrics .library {background:#191a25;border-right:1px solid #343646;padding:16px}
+.external-panel>.queue {max-height:none;height:100%;padding:14px;border:none}
+.external-panel>.queue .queue-items {min-height:0}
+.external-panel>.output .output-screen {max-width:100%;width:min(100%,max(260px,calc((100dvh - 320px)*16/9)))}
+.external-panel>.output {padding:14px 4%}
+.external-panel>.output .transport {margin:9px 0}
+.external-panel>.output .output-caption {margin-block:8px}
+.external-panel>.output aside {margin:10px 0}
+@media(max-width:600px){
+  .external-lyrics {grid-template-columns:minmax(0,1fr);grid-template-rows:40% minmax(0,1fr)}
+  .external-lyrics .library {border-bottom:1px solid #343646;padding:8px 14px}
+  .external-lyrics .library-tools {margin:6px 0}
+  .external-lyrics .library>* {flex:none}
+  .external-panel .media-volume {gap:5px}
+  .external-panel .media-volume kbd {display:none}
+  .external-panel .output>h2 {font-size:14px;gap:6px}
+}
+.modules button.return-panel {padding:6px 9px;font-size:12px;gap:5px;color:var(--accent-text)}
+.modules button.return-panel svg {width:14px}
+.workspace:has(>.reader):not(:has(>.output)) {grid-template-rows:minmax(0,1fr) 0}
+@media(max-width:1030px){
+  .modules button.return-panel {padding:6px;gap:3px}
+}
+@media(max-height:515px) and (max-width:600px){
+  .external-lyrics .library {overflow:auto}
+}

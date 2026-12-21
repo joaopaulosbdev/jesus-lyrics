@@ -1,0 +1,68 @@
+.workspace:has(.reader) {grid-template-columns:clamp(285px,25vw,410px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;--shade:color-mix(in srgb,var(--accent) 22%,#181921)}
+.workspace .reader {grid-row:1/3;display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;overflow:hidden}
+.reader>* {flex:none}
+.reader .chapter-head {display:flex;align-items:center;gap:10px}
+.chapter-head>svg {color:var(--accent-text);width:21px;height:21px}
+.chapter-head h1 {font-size:20px;line-height:1.2}
+.chapter-head button {margin-left:auto;padding:7px;color:var(--accent-text)}
+.reader select {width:100%;background:#101116;color-scheme:dark;color:white;font-size:14px;text-overflow:ellipsis;
+  height:36px;border:1px solid #3a3c4e;border-radius:8px;padding:0 8px}
+.reader .chapter-text {overflow:auto;min-height:0;flex:auto;scrollbar-width:thin;scrollbar-color:#44465c transparent;
+  margin-inline:-6px;padding-right:3px}
+.chapter-text button {display:flex;align-items:baseline;justify-content:start;width:100%;padding:10px 8px;gap:9px;
+  background:transparent;border-color:transparent;border-bottom-color:#2c2d3b;text-align:left;color:#e2e3ef;
+  font-size:15px;line-height:1.5;font-weight:400}
+.chapter-text button:hover {background:#21222d}
+.chapter-text button[aria-current=true] {background:var(--shade);border-color:var(--accent-line);color:white}
+.chapter-text b {font-size:12px;text-align:center;min-width:22px;color:#adb1c9}
+.chapter-text [aria-current=true] b {background:var(--accent);border-radius:5px;color:white;padding:2px 3px}
+.reader-controls {display:grid;gap:10px;border-top:1px solid #303140;padding-top:10px;color:#d8daeb;font-size:13px}
+.reader-controls small {font-size:12px}
+.reader-pair {display:grid;grid-template-columns:minmax(0,1fr) 99px;gap:10px}
+.reader-pair select {display:block;margin-top:4px}
+.reader-controls input {display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:8px;accent-color:var(--accent)}
+.reader-controls .primary {flex:auto}
+.reader-controls button {height:40px}
+.reader-controls .primary svg {width:15px}
+.reader [role=alert] {font-size:13px}
+.reader [role=alert] button {margin:4px auto 0;padding:6px 10px;font-size:12px}
+.workspace:has(.reader) .output {display:grid;grid-template-columns:auto minmax(90px,1fr) auto auto;
+  grid-template-rows:repeat(2,34px);padding:10px 16px;align-items:center;gap:6px 16px;border-top:1px solid #323442}
+.workspace:has(.reader) .output-screen {grid-column:1;grid-row:1/3;height:100%;width:auto;border-radius:6px}
+.workspace:has(.reader) .output h2 {grid-column:2;grid-row:1;min-width:0;margin:0;font-size:0;gap:0}
+.workspace:has(.reader) .output h2>svg {display:none}
+.workspace:has(.reader) .output-state {margin:0;white-space:nowrap}
+.workspace:has(.reader) .output-caption {grid-column:2;grid-row:2;min-width:0;margin:0}
+.workspace:has(.reader) .output :is(.output-caption button,.output-tip,aside,kbd) {display:none}
+.workspace:has(.reader) .output-toggles {grid-column:3;grid-row:1;gap:6px}
+.workspace:has(.reader) .transport {grid-column:3;grid-row:2;margin:0}
+.workspace:has(.reader) .output button {padding:7px 10px;height:33px;gap:5px;font-size:13px}
+.workspace:has(.reader) .transport button {flex:1;padding-inline:4px;white-space:nowrap}
+.workspace:has(.reader) .output-stop {grid-column:4;grid-row:1/3;flex-direction:column}
+@media(max-width:1100px){
+  .workspace:has(.reader) .output {padding:8px 10px;column-gap:8px}
+  .workspace:has(.reader) .output button {padding:6px;font-size:12px}
+  .workspace:has(.reader) .output-screen {height:52px}
+  .workspace:has(.reader) .output:has(.output-stop) :is(.output-toggles,.transport) svg {display:none}
+}
+@media(max-height:720px){
+  .workspace .reader {gap:7px;padding:8px 12px 10px}
+  .reader-controls {gap:7px;padding-top:6px}
+  .reader select {height:32px;font-size:13px}
+  .chapter-text button {font-size:14px;padding-block:7px}
+  .reader-controls button {height:35px}
+}
+.chapter-head button+button {margin-left:0}
+.chapter-text button {font-size:inherit}
+.reader:has(.reader-controls) {overflow-y:auto}
+.reader .chapter-text {min-height:90px}
+.books[data-view=list] {grid-template-columns:repeat(auto-fit,minmax(175px,1fr));grid-auto-rows:36px}
+.books[data-view=list] button {flex-direction:row;justify-content:start;gap:8px;padding-inline:10px}
+.books[data-view=list] button b {width:34px;font-size:14px}
+.books[data-view=list] button span {display:block;font-size:13px}
+.workspace:has(>.reader[data-preview=false])>.output {display:none}
+.reader>.queue {min-height:110px;max-height:22vh;padding:0 8px;border:1px solid #343646;border-radius:10px}
+.reader>.queue .queue-empty {gap:0;padding:4px}
+.reader>.queue .queue-heading {font-size:13px}
+.reader>.queue .queue-items {min-height:0}

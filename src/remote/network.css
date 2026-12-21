@@ -1,0 +1,6 @@
+.network h2 {margin-top:6px}
+.network a {align-self:center}
+.network img {width:190px;height:190px;border-radius:12px}
+.network small {line-height:1.55}
+.network input[readonly] {font-family:monospace}
+.network .actions button {flex:1}

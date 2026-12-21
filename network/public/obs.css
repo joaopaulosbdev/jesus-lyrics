@@ -1,0 +1,5 @@
+html,body{margin:0;background:transparent;overflow:hidden}
+body{height:100vh;display:grid;place-items:end center}
+main{white-space:pre-line;overflow-wrap:anywhere;box-sizing:border-box;width:90%;margin-bottom:6vh;
+  color:white;text-align:center;font:700 3.4vw/1.2 "Segoe UI",sans-serif;
+  text-shadow:0 .1em .16em #000,0 0 .12em #000;-webkit-text-stroke:.055em black;paint-order:stroke fill}

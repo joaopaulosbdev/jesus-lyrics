@@ -1,0 +1,32 @@
+.panel.transfer {gap:14px;background:#161721}
+.transfer p {line-height:1.55;color:#bcbfd2;font-size:14px}
+.transfer p[role=status] {color:#80e8c8}
+.transfer p[role=alert] {color:#ffa2aa}
+.panel .transfer-pick {display:flex;justify-content:center;gap:10px;padding:20px;position:relative;
+  border:1px dashed var(--accent-line);color:var(--accent-text);border-radius:12px;background:#222238}
+.transfer-pick input {position:absolute;opacity:0;inset:0;cursor:pointer}
+.transfer-pick:focus-within {outline:2px solid var(--accent-line)}
+.transfer-tools {display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.transfer-tools strong {margin-right:auto}
+.transfer-tools button {padding:7px 10px;font-size:13px}
+.panel.transfer .transfer-list {flex:1;min-height:94px;overflow:auto;scrollbar-width:thin;
+  background:#12131c;border:1px solid #343648;border-radius:10px;padding:4px}
+.transfer-list label,.transfer-list p {padding:10px 9px}
+.panel.transfer .transfer-list label {display:flex;gap:6px;align-items:center;cursor:pointer;border-radius:6px}
+.transfer-list label:hover {background:#212334}
+.transfer-list label:has(:checked) {background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.transfer-list input {flex:none}
+.transfer-list div {flex:1;min-width:0;overflow-wrap:anywhere}
+.transfer-list small {display:block;font-size:12px}
+.transfer-list small[data-new=true] {color:#80e8c8}
+.transfer-list small[data-new=false] {color:#f7c089}
+.transfer-summary {padding:14px;border-radius:12px;background:#20222f;display:grid;gap:8px}
+.transfer-summary>div {display:flex;justify-content:space-between;gap:10px;align-items:center}
+.transfer-summary small {color:var(--accent-text)}
+.transfer .transfer-warning {color:#f7c089}
+.transfer .backup-counts {grid-template-columns:repeat(auto-fit,minmax(195px,1fr));column-gap:28px;font-size:14px}
+.panel.transfer .backup-confirm {display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+.transfer .backup-confirm input {width:17px;height:17px;accent-color:var(--accent)}
+.transfer p {overflow-wrap:anywhere}
+.backup-success {position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:100;
+  background:#163633;color:#a6ffe0;border:1px solid #327e6c;box-shadow:0 6px 30px #0007}

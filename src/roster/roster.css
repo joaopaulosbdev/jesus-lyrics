@@ -1,0 +1,99 @@
+dialog.roster {width:min(1030px,96vw);height:min(690px,93dvh);padding:0;border-radius:17px;background:#171821;
+  --soft:color-mix(in srgb,var(--accent) 19%,#171821);overflow:hidden;box-shadow:0 22px 90px #0009}
+.roster[open],.roster-side,.roster-body,.roster-column,.roster-report {display:flex;flex-direction:column;min-height:0}
+.roster::backdrop {background:#070810c7;backdrop-filter:blur(4px)}
+.roster fieldset {min-width:0;min-height:0;flex:1;overflow:hidden}
+.roster :is(h1,h2),.roster-modes,.roster-top,.roster-foot,.service-title,.service-actions,.directory-entry,
+.roster-column form,.assignment strong,.roster-tags,.roster-warning {display:flex;align-items:center;gap:9px}
+.roster h1 {font-size:21px;gap:11px}
+.roster h1 svg {width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--accent-text);padding:9px}
+.roster h2 {margin:0;font-size:17px;overflow-wrap:anywhere}
+.roster p {color:#aaafc6;font-size:14px;line-height:1.5}
+.roster small {margin-top:0}
+.roster button {font-size:13px;padding:9px 12px;gap:7px}
+.roster button.danger {background:#3d222e;color:#ffa8b4;border-color:#6a3546}
+.roster button svg {width:16px;height:16px}
+.roster-top {justify-content:space-between;border-bottom:1px solid #313344;padding:17px 21px}
+.roster-top>button,.directory-entry button:not(.danger) {padding:8px;color:#b9bed2;border:0;background:transparent}
+.roster-top>button:hover,.directory-entry button:hover {background:#292c3c}
+.roster-modes {background:#101119;border-radius:10px;padding:4px;border:1px solid #2f3140;gap:3px}
+.roster-modes button {background:none;color:#b4b7cc;border-color:transparent}
+.roster-modes button:hover {color:white}
+.roster-modes [aria-pressed=true],.roster-side button[aria-current=true] {
+  background:var(--soft);color:var(--accent-text);border-color:var(--accent-line)}
+.roster-scroll {min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#424558 transparent}
+.roster :is(input,select) {display:block;width:100%;color-scheme:dark;background:#101119;border:1px solid #3b3d50;
+  padding:9px 10px;color:#f4f4fb;font:14px "Segoe UI",sans-serif;border-radius:8px;min-width:0;margin:0}
+.roster label {display:block;min-width:0;font:500 13px "Segoe UI",sans-serif;color:#c6c9dc}
+.roster label :is(input,select) {margin-top:6px}
+.roster-foot {color:#a1a6bd;font-size:12px;padding:12px 22px;border-top:1px solid #303241}
+.roster-foot svg {width:15px;height:15px;color:#69d8b2}
+.directory-entry strong,.service-title>div,.service-actions small {margin-right:auto}
+.roster-foot span {margin:0 0 0 auto}
+.roster-warning {padding:6px 20px;background:#36212a;justify-content:space-between;font-size:14px}
+.roster-warning button {margin:0;padding:6px;border:none;background:none}
+.roster-work {height:100%;display:grid;grid-template-columns:27% minmax(0,1fr)}
+.roster-side {border-right:1px solid #313343;background:#14151e;padding:20px 14px}
+.roster-side h2 {font-size:14px;color:#babfd4;margin:21px 4px 12px}
+.roster-side h2 small,.roster-column h2 small {background:#292b39;border-radius:6px;padding:2px 7px}
+.roster-side .roster-scroll>p {font-size:13px;margin-left:4px}
+.roster-side .roster-scroll button {background:none;border-color:transparent;justify-content:start;text-align:left;
+  gap:12px;font-weight:500;margin-bottom:5px;width:100%;padding:10px}
+.roster-side .roster-scroll button:hover {background:#222433}
+.roster-side .roster-scroll button[aria-current=true] {background:var(--soft);border-color:var(--accent-line)}
+.roster-side span {min-width:0;overflow-wrap:anywhere}
+.roster-side time {font-size:17px;text-align:center;font-weight:650;background:#292b39;min-width:42px;padding:4px;border-radius:8px}
+.roster-side time small {font-size:11px;text-transform:uppercase}
+.roster-side [aria-current=true] time {background:var(--accent);color:white}
+.roster-side [aria-current=true] time small {color:white}
+.roster-side small,.roster-side strong {display:block}
+.roster-side strong {font-size:14px;color:#f0efff;margin-bottom:4px}
+.roster-side span small {font-size:12px}
+.roster-body {padding:22px 24px}
+.roster-empty {display:flex;align-items:center;flex-direction:column;gap:12px;max-width:370px;text-align:center;margin:auto}
+.roster-empty>svg {width:52px;height:52px;background:var(--soft);color:var(--accent-text);padding:12px;border-radius:16px}
+.roster-empty button {margin-top:5px}
+.service-title {margin-bottom:20px}
+.service-title h2 {font-size:20px;margin-bottom:4px}
+.service-title button {padding:9px;color:#c9cce0}
+.service-form {display:grid;gap:16px;padding:4px;max-width:510px;width:100%;margin:auto}
+.service-pair,.roster-directory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service-actions {justify-content:flex-end}
+.assignment-heading,.assignment {display:grid;grid-template-columns:31% minmax(0,1fr) 136px;align-items:center;gap:10px;
+  border-bottom:1px solid #2b2e3b;padding:13px 10px;font-size:14px}
+.assignment-heading,.roster-report th {position:sticky;top:0;z-index:1;background:#20222f;color:#bcbfd4;
+  font-size:13px;font-weight:600;text-align:left}
+.assignment strong {font-weight:550;overflow-wrap:anywhere}
+.assignment i {flex:none;width:32px;height:32px;color:var(--accent-text);background:var(--soft);display:grid;
+  place-items:center;border-radius:50%;font-style:normal}
+.assignment select {padding:7px;font-size:13px;background:#232531;color:#d2d4e5;cursor:pointer}
+.assignment select:disabled {opacity:.55;cursor:default}
+.roster-tags {flex-wrap:wrap;gap:6px}
+.roster-tags button {padding:5px 8px;max-width:100%;overflow-wrap:anywhere;background:var(--soft);
+  color:var(--accent-text);font-weight:500;border:1px solid #474360;border-radius:7px}
+.roster-tags button:hover {color:#ffadbd;border-color:#854755;background:#3c2331}
+.roster-tags button svg {width:13px;height:13px}
+.roster-directory {height:100%;gap:0}
+.roster-column {gap:16px;padding:22px}
+.roster-column+.roster-column {border-left:1px solid #323543}
+.roster-column h2 svg {color:var(--accent-text)}
+.roster-column input {flex:1}
+.directory-entry {border-bottom:1px solid #303242;padding:9px 0;gap:4px}
+.directory-entry strong {overflow-wrap:anywhere;font-size:14px;font-weight:500}
+.roster-report {height:100%;padding:20px;gap:18px}
+.roster-report .roster-scroll {flex:1}
+.roster-filters {display:grid;grid-template-columns:1fr 1fr 1.3fr 1.3fr;gap:12px}
+.roster-report table {font-size:14px;width:100%;table-layout:fixed;color:#d4d8e8}
+.roster-report th,.roster-report td {padding:12px;border-bottom:1px solid #303342;overflow-wrap:anywhere}
+.roster-report th:first-child {width:112px}
+.roster-report th:nth-child(2) {width:88px}
+.roster-report tr:hover {background:#1d1f2b}
+@media(max-width:965px),(max-height:650px){
+  .roster-top {padding:12px 14px}
+  .roster-modes button {padding:8px}
+  .roster-body,.roster-report,.roster-column {padding:16px}
+  .roster-side {padding:14px 10px}
+  .roster-side .roster-scroll button {gap:7px;padding:9px 6px}
+  .assignment,.assignment-heading {grid-template-columns:30% minmax(0,1fr) 116px;padding:10px 6px}
+  .service-form {gap:11px}
+}

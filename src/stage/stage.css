@@ -1,0 +1,9 @@
+.stage {height:100dvh;background:#060709;color:white;display:flex;flex-direction:column;
+  gap:2vh;padding:3vh 4vw;overflow-wrap:anywhere;font-size:4vh}
+.stage time {color:#65e6ca;font-variant-numeric:tabular-nums}
+.stage main,.stage .upcoming,.stage footer {white-space:pre-wrap;overflow:auto;line-height:1.17}
+.stage main {flex:1;font-size:min(6vw,9vh);font-weight:700;align-content:safe center}
+.stage .upcoming {font-size:min(4vw,5.5vh);color:#c6c9df;border-top:1px solid #353842;padding-top:2vh;max-height:29vh}
+.stage footer {color:#ffcf81;max-height:20vh}
+.stage small {display:block;text-transform:uppercase;letter-spacing:.1em;font-weight:600;
+  font-size:2.4vh;margin-bottom:1vh;color:inherit}

@@ -1,0 +1,2 @@
+c0e14c900838afbce05869507acb9454de037f4377b2ead4c7ae5fc5dd1ab69d  jesus-lyrics_0.1.0_amd64.deb
+e24d87f16db64a19610203d3c624473ab4fae6c754158515f1bbed3421ad9ed4  Jesus-Lyrics_0.1.0_windows-x64-setup.exe

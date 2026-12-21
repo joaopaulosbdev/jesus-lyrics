@@ -1,0 +1,48 @@
+.collection,.library,.queue {display:flex;flex-direction:column;min-height:0}
+.library {flex:1;padding:22px 15px 0;overflow:hidden}
+.library h2 span,.queue-heading small {background:#292b3b;border-radius:7px;padding:2px 7px;
+  font-weight:500;color:#b9bdd2;font-size:12px}
+.library-tools {display:flex;gap:8px;margin:10px 0 16px}
+.library-tools button:first-child {flex:1}
+.library-tools button {padding:9px 11px}
+.song-list {padding-bottom:12px}
+.library .entry {width:100%;margin-bottom:5px;justify-content:flex-start;text-align:left;padding:12px;gap:10px}
+.library .entry:not([aria-current=true]) {background:transparent;border-color:transparent}
+.library .entry:hover {background:#262535}
+.library .entry svg {color:#a194e0;width:17px}
+.library .entry[aria-current=true] {background:#2b2548;border-color:#6652bb}
+.library .entry[aria-current=true] svg {color:#c3afff}
+.library small {margin-top:3px;font-weight:400}
+.search kbd {position:absolute;right:8px;top:11px;font-size:11px;pointer-events:none}
+.search input:focus+ kbd {display:none}
+.queue {height:33%;min-height:148px;max-height:320px;border-top:1px solid #303240;padding:14px;background:#181924}
+.queue button {background:none;border:0;padding:7px 4px}
+.queue .queue-heading {justify-content:flex-start;font-size:15px}
+.queue-heading svg:first-child {color:#aa97ff}
+.queue-heading svg:last-child,.queue-items small {margin-left:auto;color:#a1a5be}
+.queue-heading:hover,.queue-items button:hover {background:#222433}
+.queue-empty {display:grid;justify-items:center;align-content:center;flex:1;font-size:13px;color:#a1a5be}
+.queue-empty button {font-size:13px;color:#b5a5ff}
+.queue-empty svg {width:13px}
+.queue>strong {padding:5px;font-size:13px;color:#beb8dc;flex:none}
+.queue-items>div {display:flex;align-items:center;gap:3px;border-radius:8px;padding-right:4px;font-size:14px}
+.queue-items button {justify-content:flex-start;padding:9px 6px;font-weight:500;text-align:left}
+.queue-items button:nth-child(2) {min-width:0;flex:1}
+.queue-items svg {width:14px;color:#b5a5ff}
+.queue-items>div[aria-current=true] {background:#2c2947}
+@media(max-width:1050px){.search kbd {display:none}.library,.queue {padding-inline:11px}}
+.search {position:relative}
+.search svg {position:absolute;top:13px;left:11px;color:#9295ad}
+input,textarea {display:block;width:100%;padding:10px 12px;border-radius:8px;background:#101116;
+  border:1px solid #373946;color:white;font:15px/1.4 "Segoe UI",sans-serif}
+input:focus,textarea:focus {outline:2px solid #917aff}
+.search input {padding-left:36px}
+dialog {margin:auto;width:min(620px,94vw);max-height:94dvh;overflow:auto;padding:26px;
+  background:#1a1b25;color:white;border:1px solid #434557;border-radius:16px}
+dialog::backdrop {background:#04050bc4}
+dialog form {display:grid;gap:16px}
+dialog label {font-size:14px;font-weight:600}
+dialog input,dialog textarea {margin-top:6px}
+dialog small {margin-top:-10px}
+dialog textarea {resize:vertical}
+dialog input,dialog textarea,.search input {color-scheme:dark}

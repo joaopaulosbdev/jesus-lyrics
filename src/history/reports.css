@@ -1,0 +1,54 @@
+dialog.reports {width:min(960px,95vw);height:min(710px,92dvh);background:#171821;
+  padding:0;border-radius:16px;box-shadow:0 20px 90px #0009;overflow:hidden}
+.reports[open] {display:flex;flex-direction:column}
+.reports::backdrop {background:#070810c7;backdrop-filter:blur(4px)}
+.report-head,.report-tabs,.report-pages,.report-stats>div,.report-count {display:flex;align-items:center;gap:12px}
+.report-head {padding:22px 24px;border-bottom:1px solid #30323f}
+.report-head .primary {margin-left:auto}
+.report-head button:last-child {padding:8px;color:#b6b9ce;background:none;border:0}
+.report-icon {color:var(--accent-text);background:color-mix(in srgb,var(--accent) 24%,#191a24);
+  border-radius:12px;padding:13px}
+.report-icon svg {width:23px;height:23px}
+.report-filter,.report-stats {display:grid;grid-template-columns:1.12fr 1fr 1fr 1.5fr;gap:12px;padding:18px 24px 0}
+.report-filter label {min-width:0;color:#c6c9dc;font-weight:500;font-size:13px}
+.report-filter input,.report-filter select {width:100%;margin-top:6px;height:39px;color-scheme:dark;
+  padding:6px 9px;border:1px solid #393b4e;background:#101119;border-radius:8px;color:#f3f4ff;
+  font:14px "Segoe UI",sans-serif}
+.report-search {position:relative}
+.report-search svg {position:absolute;left:10px;top:11px;color:#959ab5}
+.report-search input {padding-left:36px}
+.report-stats {grid-template-columns:repeat(3,1fr)}
+.report-stats>div {color:#c6c9db;background:#20222e;border:1px solid #323547;
+  padding:14px 16px;border-radius:10px;font-size:13px}
+.report-stats svg {color:var(--accent-text);width:20px;height:20px}
+.report-stats strong {color:white;font-size:23px;font-weight:650}
+.report-tabs {margin:14px 24px 0;border-bottom:1px solid #353849}
+.report-tabs button {color:#aeb2c9;background:transparent;border:0;border-bottom:3px solid transparent;
+  padding:12px 10px;border-radius:0}
+.report-tabs button[aria-pressed=true] {color:var(--accent-text);border-color:var(--accent-line)}
+.report-message {margin:auto;text-align:center;display:grid;justify-items:center;gap:8px;padding:25px}
+.report-message svg {width:34px;height:34px;color:var(--accent-text);margin-bottom:4px}
+.report-list {margin:0 24px;overflow:auto;scrollbar-color:#494c62 transparent;scrollbar-width:thin;flex:1}
+.report-list table {width:100%;text-align:left;font-size:14px;border-collapse:collapse;table-layout:fixed}
+.report-list th {color:#aeb2c9;font-weight:600;position:sticky;top:0;background:#1c1e29;
+  padding:11px 12px;font-size:13px;z-index:1}
+.report-list th:first-child {width:195px}
+.report-list th:first-child:nth-last-child(4) {width:84px}
+.report-list th:nth-child(4) {width:195px}
+.report-list th:nth-child(3):not(:last-child) {width:22%}
+.report-list td {padding:12px;border-bottom:1px solid #2a2c3a;color:#c8cbe0;overflow-wrap:anywhere}
+.report-list td strong {color:#f1f2fc;font-weight:600}
+.report-list td small {display:block;margin-top:3px}
+.report-list tbody tr:hover {background:#20222f}
+.report-count b {min-width:28px;text-align:right}
+.report-count div {height:7px;flex:1;background:#303345;border-radius:5px}
+.report-count i {display:block;background:var(--accent-line);height:100%;border-radius:5px}
+.report-pages {border-top:1px solid #30323f;padding:12px 24px;gap:8px}
+.report-pages small:first-child {margin-right:auto}
+.report-pages button {padding:6px}
+@media(max-height:700px){
+  .report-head,.report-pages {padding-block:10px}
+  .report-stats,.report-filter {padding-top:10px}
+  .report-stats>div,.report-list td {padding-block:8px}
+  .report-tabs {margin-top:6px}
+}

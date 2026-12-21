@@ -1,0 +1,39 @@
+{
+  "name": "jesus-lyrics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "network:build": "node network/build.mjs",
+    "dev": "vite --port 1420 --strictPort",
+    "check": "tsc --noEmit && vite build",
+    "test": "node --test src/database/schema.spec.ts network/auth.spec.ts && playwright test",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@types/qrcode": "^1.5.6",
+    "@types/sql.js": "^1.16.1",
+    "@types/ws": "^8.18.2",
+    "fflate": "^0.8.4",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^0.550.0",
+    "qrcode": "^1.5.4",
+    "react": "^19",
+    "react-dom": "^19",
+    "sql.js": "^1.17.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56",
+    "@tailwindcss/vite": "^4",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vite": "^7"
+  }
+}

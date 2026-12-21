@@ -1,0 +1,20 @@
+{
+  "productName":"Jesus Lyrics",
+  "identifier":"app.jesuslyrics.desktop",
+  "version":"0.1.0",
+  "build":{
+    "beforeDevCommand":"npm run network:build && npm run dev",
+    "devUrl":"http://localhost:1420",
+    "beforeBuildCommand":"npm run network:build && npm run check",
+    "frontendDist":"../dist"
+  },
+  "app":{
+    "windows":[
+      {"label":"main","create":false,"title":"Jesus Lyrics","width":1220,"height":790,"minWidth":880,"minHeight":620},
+      {"label":"projection","title":"Projeção","visible":false,"width":800,"height":450,"backgroundColor":"#000000"},
+      {"label":"stage","title":"Visão de palco","visible":false,"width":850,"height":520,"backgroundColor":"#000000"}
+    ],
+    "security":{"capabilities":[{"identifier":"local","windows":["main","projection","stage"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}]}
+  },
+  "bundle":{"active":true,"resources":["network-runtime/"],"icon":["icons/icon.png","icons/icon.ico"]}
+}

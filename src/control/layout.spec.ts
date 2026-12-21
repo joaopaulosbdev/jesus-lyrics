@@ -1,0 +1,52 @@
+import {test,expect} from '@playwright/test'
+
+test('reposiciona e dimensiona painéis, preserva ao reiniciar e restaura o padrão',async({page:p})=>{
+  await p.goto('/')
+  const slots=p.locator('.dock')
+  const letters=p.locator('[data-pane="Letras"]')
+  await expect(slots).toHaveCount(3,{timeout:1800})
+  const width=async()=>(await letters.boundingBox())!.width
+  const original=await width()
+  const divider=p.getByRole('separator',{name:'Largura esquerda'})
+  const pos=(await divider.boundingBox())!
+  await p.mouse.move(pos.x+pos.width/2,pos.y+50)
+  await p.mouse.down()
+  await p.mouse.move(pos.x+55,pos.y+50,{steps:6})
+  await p.mouse.up()
+  expect(await width()).toBeGreaterThan(original+30)
+  const top=await letters.boundingBox()
+  await p.getByRole('separator',{name:'Altura esquerda'}).press('ArrowUp')
+  expect((await letters.boundingBox())!.height).toBeLessThan(top!.height)
+  await p.getByLabel('Mover painel Letras').dragTo(p.locator('[data-pane="Playlist"] .dock-head'))
+  await expect(letters).toHaveAttribute('data-slot','2')
+  await p.getByLabel('Mover painel Mídia').press('ArrowUp')
+  await expect(p.locator('[data-pane="Mídia"]')).toHaveAttribute('data-slot','0')
+  await p.reload()
+  await expect(letters).toHaveAttribute('data-slot','2')
+  await expect(p.locator('[data-pane="Mídia"]')).toHaveAttribute('data-slot','0')
+  expect((await p.locator('[data-pane="Playlist"]').boundingBox())!.width).toBeGreaterThan(original+30)
+  await p.getByRole('button',{name:'Restaurar layout'}).click()
+  await expect(letters).toHaveAttribute('data-slot','0')
+  await expect(p.locator('[data-pane="Mídia"]')).toHaveAttribute('data-slot','1')
+  expect(await width()).toBeCloseTo(original,0)
+})
+
+test('trocar o painel de letras não impede a busca rápida nem afeta a projeção',async({page:p})=>{
+  await p.goto('/')
+  await p.locator('.entry').first().dblclick()
+  await p.getByLabel('Mover painel Letras').press('ArrowDown')
+  await expect(p.locator('[data-pane="Letras"]')).toHaveAttribute('data-slot','1')
+  await p.keyboard.press('Control+f')
+  await expect(p.getByRole('searchbox')).toBeFocused()
+  await expect(p.locator('.output main')).toContainText('Neste lugar')
+  await p.getByRole('button',{name:'Bíblia',exact:true}).click()
+  await expect(p.locator('.dock')).toHaveCount(0)
+  await expect(p.locator('.modules [aria-pressed=true]')).toHaveText('Bíblia')
+})
+
+test('Enter com o foco no título de Letras apresenta a seleção',async({page:p})=>{
+  await p.goto('/')
+  await p.getByRole('button',{name:'Letras',exact:true}).click()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.output main')).toContainText('Neste lugar',{timeout:1500})
+})

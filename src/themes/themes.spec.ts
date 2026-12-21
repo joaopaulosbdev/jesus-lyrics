@@ -1,0 +1,60 @@
+import {test,expect} from '@playwright/test'
+
+test('tema fica em rascunho até aplicar e mantém animação ao limpar',async({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'Projetar',exact:true}).click()
+  const popup=page.waitForEvent('popup')
+  await page.getByText('Abrir projeção').click()
+  const output=await popup
+  await page.getByRole('button',{name:'Editar',exact:true}).click()
+  await page.getByRole('menuitem',{name:'Temas e fundos',exact:true}).click()
+  await page.getByLabel('Nome do tema').fill('Aurora')
+  await page.getByLabel('Tipo de fundo').selectOption('animated')
+  await page.getByLabel('Maiúsculas').check()
+  await expect(output.locator('main span')).toHaveCSS('text-transform','none')
+  await page.getByText('Salvar e aplicar').click()
+  await expect(output.locator('main span')).toHaveCSS('text-transform','uppercase')
+  await page.keyboard.press('l')
+  await expect(output.locator('main')).toHaveText('')
+  await expect(output.locator('main')).toHaveCSS('animation-name','drift')
+  await page.reload()
+  await page.getByRole('button',{name:'Editar',exact:true}).click()
+  await page.getByRole('menuitem',{name:'Temas e fundos',exact:true}).click()
+  await expect(page.getByLabel('Temas salvos')).toHaveValue('Aurora')
+})
+
+test('fonte escolhida é mantida e vídeo de fundo continua mudo ao avançar',async({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'Projetar',exact:true}).click()
+  const popup=page.waitForEvent('popup')
+  await page.getByText('Abrir projeção').click()
+  const output=await popup
+  await page.getByRole('button',{name:'Editar',exact:true}).click()
+  await page.getByRole('menuitem',{name:'Temas e fundos',exact:true}).click()
+  await page.getByLabel('Nome do tema').fill('Vídeo')
+  await page.getByLabel('Tipo de fundo').selectOption('video')
+  await page.getByLabel(/Tamanho ·/).fill('3')
+  await page.getByLabel('Arquivo de fundo').setInputFiles('src/media/gradient.webm')
+  await page.getByText('Salvar e aplicar').click()
+  const video=output.locator('video')
+  await expect(video).toHaveJSProperty('muted',true)
+  await expect(video).toHaveJSProperty('loop',true)
+  await expect(video).toHaveJSProperty('paused',false)
+  await page.keyboard.press('ArrowRight')
+  await expect(output.locator('main')).toContainText('Tua luz')
+  await expect.poll(()=>output.locator('main span').evaluate(el=>
+    parseFloat(getComputedStyle(el).fontSize)/innerWidth)).toBeCloseTo(.03,3)
+})
+
+test('vídeo ilegível não pode ser aplicado como fundo',async({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'Editar',exact:true}).click()
+  await page.getByRole('menuitem',{name:'Temas e fundos',exact:true}).click()
+  await page.getByLabel('Nome do tema').fill('Fundo')
+  await page.getByLabel('Tipo de fundo').selectOption('video')
+  await page.getByLabel('Arquivo de fundo').setInputFiles({
+    name:'quebrado.webm',mimeType:'video/webm',buffer:Buffer.from('incompleto')
+  })
+  await expect(page.getByRole('alert')).toContainText('incompatível')
+  await expect(page.getByText('Salvar e aplicar')).toBeDisabled()
+})

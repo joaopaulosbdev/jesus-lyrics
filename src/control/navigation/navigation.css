@@ -1,0 +1,47 @@
+.topbar,.modules,.menus,.wordmark {display:flex;align-items:center}
+.topbar {height:60px;gap:10px;padding:0 20px;background:#16171f;border-bottom:1px solid #292b38;position:relative;z-index:5}
+.wordmark {gap:10px;font-size:19px;letter-spacing:-.6px;font-weight:700;white-space:nowrap}
+.wordmark .brand {width:33px;height:33px;padding:6px;background:linear-gradient(140deg,#9276ff,#6043dc);border-radius:10px}
+.topbar button {padding:9px 14px;font-size:13px;gap:8px;white-space:nowrap}
+.topbar .stage-link {margin-left:auto}
+.menus {border-left:1px solid #353746;margin-left:10px;padding-left:12px}
+.menu {position:relative}
+.menu>button,.modules .shortcuts {background:transparent;border:0;font-weight:500;color:#c2c4d4;padding:8px 10px}
+.menu>button svg {width:13px;color:#8f92ac}
+.menu>button:is(:hover,[aria-expanded=true]),.modules .shortcuts:hover {color:white;background:#282a37}
+.menu [role=menu] {position:absolute;top:calc(100% + 6px);left:0;min-width:258px;padding:6px;
+  border:1px solid #424457;border-radius:12px;box-shadow:0 12px 36px #06060c99;background:#20212d}
+.menu [role=menuitem] {background:none;border:0;width:100%;justify-content:flex-start;padding:10px;
+  gap:12px;border-radius:7px;font-size:14px;font-weight:500}
+.menu [role=menuitem] svg {color:#b5a6ff;width:16px}
+.menu [role=menuitem] kbd {margin-left:auto}
+.menu [role=menuitem]:is(:hover,:focus-visible):enabled {background:#34304d}
+.modules {height:48px;gap:4px;border-bottom:1px solid #2e3040;background:#191a24;padding:0 16px}
+.modules button[aria-pressed] {height:100%;gap:8px;padding:0 15px;background:none;border:0;
+  border-radius:0;color:#aaaec3;position:relative;white-space:nowrap}
+.modules button[aria-pressed]:hover {color:white;background:#232532}
+.modules button[aria-pressed=true] {background:linear-gradient(transparent,#7661f121);color:#c2b4ff}
+.modules button[aria-pressed=true]::after {content:"";position:absolute;bottom:0;left:8px;right:8px;
+  border-radius:3px 3px 0 0;height:3px;background:#967cff}
+.modules svg {width:17px}
+.modules small {background:#423970;color:#ede9ff;border-radius:12px;padding:1px 7px;font-size:12px}
+.modules i {background:#5ae0ab;width:7px;height:7px;border-radius:50%}
+.modules .shortcuts {margin-left:auto;gap:6px;font-size:13px}
+.modules .shortcuts svg {width:19px}
+dialog.keys {width:min(390px,94vw)}
+.keys h1 {margin-bottom:14px}
+.keys div {display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #30313f}
+.keys button {width:100%;margin-top:14px}
+@media(max-width:1100px){
+  .topbar {padding:0 14px;gap:6px}
+  .menus {margin-left:6px;padding-left:6px}
+  .topbar button {padding:8px;gap:5px}
+  .modules {gap:0;padding:0 10px}
+  .modules button[aria-pressed] {padding:0 10px;gap:6px;font-size:13px}
+  .modules .shortcuts span {display:none}
+}
+@media(max-width:1020px){
+  .topbar {padding-inline:10px}
+  .menu>button {padding-inline:6px}
+  .menu>button svg {display:none}
+}
