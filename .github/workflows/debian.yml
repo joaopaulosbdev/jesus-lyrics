@@ -21,13 +21,14 @@ jobs:
       - name: Instalar bibliotecas e ferramentas de teste
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libxdo-dev librsvg2-dev patchelf xvfb xauth xdotool dbus-x11 fonts-dejavu-core sqlite3
+          apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libxdo-dev librsvg2-dev patchelf xvfb xauth xdotool dbus-x11 fonts-dejavu-core sqlite3 pkexec libssl-dev
       - name: Compilar aplicativo e serviço local
         run: |
           npm ci --no-audit --no-fund
           npm run network:build
           npm run check
           cargo build --manifest-path src-tauri/Cargo.toml --release --locked --features tauri/custom-protocol
+          cargo test --manifest-path src-tauri/Cargo.toml --release --locked --features tauri/custom-protocol
       - name: Montar pacote
         run: |
           bash packaging/debian.sh

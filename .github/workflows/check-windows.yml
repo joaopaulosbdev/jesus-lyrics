@@ -57,6 +57,19 @@ jobs:
           Start-Sleep -Seconds 4
           $null = $app.CloseMainWindow()
           if (!$app.WaitForExit(20000)) { throw 'O programa não encerrou' }
+          $before = (Get-FileHash -LiteralPath $db).Hash
+          $upgrade = Start-Process .\setup.exe -ArgumentList '/P','/UPDATE','/R' -WindowStyle Hidden -PassThru
+          if (!$upgrade.WaitForExit(90000) -or $upgrade.ExitCode -ne 0) { throw 'Falha ao atualizar' }
+          for ($i=0; $i -lt 40; $i++) {
+            Start-Sleep -Seconds 1
+            $reopened = Get-Process jesus-lyrics -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe -and $_.MainWindowTitle -eq 'Jesus Lyrics' } | Select-Object -First 1
+            if ($reopened) { break }
+          }
+          if (!$reopened) { throw 'O instalador não reabriu o aplicativo' }
+          if ((Get-FileHash -LiteralPath $db).Hash -ne $before) { throw 'O banco foi alterado ao reinstalar a mesma versão' }
+          Start-Sleep -Seconds 3
+          $null = $reopened.CloseMainWindow()
+          if (!$reopened.WaitForExit(20000)) { throw 'O aplicativo atualizado não encerrou' }
           $uninstaller = Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
           if ($uninstaller.ExitCode -ne 0 -or (Test-Path $exe) -or !(Test-Path $db)) { throw 'Falha na remoção ou preservação da biblioteca' }
           Write-Output 'Instalação e remoção concluídas com a biblioteca preservada.'

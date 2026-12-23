@@ -62,9 +62,13 @@ pub async fn place(window: &WebviewWindow) {
 #[tauri::command]
 pub fn finish_quit(window: WebviewWindow) -> Result<(),String> {
     operator(&window)?;
+    remember_all(&window);
+    window.app_handle().exit(0);
+    Ok(())
+}
+
+pub fn remember_all(window: &WebviewWindow) {
     for (name, current) in window.webview_windows() {
         if name=="main" || name.starts_with("panel-") { save_box(&current); }
     }
-    window.app_handle().exit(0);
-    Ok(())
 }

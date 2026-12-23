@@ -7,6 +7,7 @@ mod events;
 mod outputs;
 mod panels;
 mod session;
+mod updates;
 
 use std::sync::Mutex;
 use tauri::{Emitter, Manager, State, WebviewWindow};
@@ -75,6 +76,7 @@ fn main() {
     tauri::Builder::default()
         .plugin(youtube_filter)
         .setup(|app| {
+            updates::setup(app);
             let pool = tauri::async_runtime::block_on(library::connect(app))?;
             app.manage(pool);
             // O operador consulta a biblioteca assim que a WebView carrega.
@@ -87,6 +89,7 @@ fn main() {
         })
         .manage(Mutex::new(Frame::default()))
         .invoke_handler(tauri::generate_handler![
+            updates::check_update, updates::download_update, updates::install_update,
             session::operator_ready, session::finish_quit,
             snapshot, publish, panels::panel_window, outputs::open_output, outputs::output_monitors, library::list_songs, library::save_song,
             catalog::catalog, catalog::read_preferences, catalog::save_catalog, catalog::song_history, network::network_boot,

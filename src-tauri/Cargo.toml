@@ -1,12 +1,17 @@
 [package]
 name = "jesus-lyrics"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+serde_json = "1"
+semver = "1"
+sha2 = "0.10"
+tempfile = "3"
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate"] }

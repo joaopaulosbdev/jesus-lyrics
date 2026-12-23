@@ -154,7 +154,7 @@ export function Control(){
     configure(null)
   }
   return <PanelContext.Provider value={windows}>
-    <Navigation tab={tab} go={setTab} live={live} reset={layout.reset} configure={configure}
+    <Navigation tab={tab} go={setTab} live={live} presenting={!idle||live||black} reset={layout.reset} configure={configure}
       open={open} create={newSong} edit={editSelected} report={showReport} roster={openRoster} find={find} launch={tools.launch}/>
     <Transfers queue={playlist.plan} presenting={!idle||live||black} {...{tools,songs,setSongs,catalog,update,settings,applySettings}}/>
     <Commands {...{tools,songs,edit,open,black,clear,idle,blackout,clean}} choose={row=>choose(row.id)}/>

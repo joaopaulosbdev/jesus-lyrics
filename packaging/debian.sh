@@ -31,7 +31,7 @@ Maintainer: Jesus Lyrics <jesus-lyrics@localhost>
 Section: video
 Priority: optional
 Installed-Size: $(du -sk "$root/usr" | cut -f1)
-Depends: libc6 (>= 2.36), libgcc-s1, libstdc++6, libgtk-3-0, libwebkit2gtk-4.1-0, libayatana-appindicator3-1, libxdo3, libdbus-1-3, libx11-6, libsoup-3.0-0, libjavascriptcoregtk-4.1-0
+Depends: libc6 (>= 2.36), libgcc-s1, libstdc++6, libgtk-3-0, libwebkit2gtk-4.1-0, libayatana-appindicator3-1, libxdo3, libdbus-1-3, libx11-6, libsoup-3.0-0, libjavascriptcoregtk-4.1-0, libssl3, ca-certificates, pkexec
 Recommends: gstreamer1.0-plugins-good, gstreamer1.0-libav
 Description: Jesus Lyrics
  Painel de letras, Bíblia, mídia, retorno de palco e controle remoto.

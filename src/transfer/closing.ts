@@ -3,6 +3,8 @@ import {listen} from '@tauri-apps/api/event'
 import {persist} from './persistence'
 
 let restoring=false
+let installing=false
+export function updating(value:boolean){installing=value}
 export function restoringBackup(value:boolean){restoring=value}
 
 let draft:(()=>Promise<void>)|undefined
@@ -18,7 +20,7 @@ export async function beforeQuit(){
 export async function registerClose(){
   if(!isTauri()) return
   await listen('before-quit',async()=>{
-    if(restoring){await invoke('operator_ready');return}
+    if(restoring||installing){await invoke('operator_ready');return}
     try{
       await beforeQuit()
       await invoke('finish_quit')

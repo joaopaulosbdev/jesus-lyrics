@@ -1,4 +1,6 @@
 import {ReturnPanels} from '../panels/windows'
+import {useUpdates} from '../../updates/Updates'
+import {RefreshCw} from 'lucide-react'
 import {useLayoutEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {AudioLines,BookOpen,CalendarDays,ChevronDown,FileUp,FileDown,GalleryHorizontalEnd,Keyboard,
   ListMusic,MonitorPlay,LayoutDashboard,RotateCcw,Palette,Pencil,Plus,Presentation,Radio,Search,Square,Type,
@@ -13,13 +15,14 @@ import './navigation.css'
 type Props={
   roster:(mode:Mode)=>void,
   report:(view:View)=>void,
-  tab:Tab,go:(tab:Tab)=>void,live:boolean,reset:()=>void,
+  tab:Tab,go:(tab:Tab)=>void,live:boolean,presenting:boolean,reset:()=>void,
   open:(target:'stage'|'projection')=>void,create:()=>void,edit?:()=>void,
   find:()=>void,launch:(name:Tool)=>void,configure:(page:'settings'|'clock')=>void
 }
 type Action=[string,LucideIcon,(()=>void)|undefined,string?]
 
-export function Navigation({tab,go,live,reset,open,create,edit,find,launch,configure,report,roster}:Props){
+export function Navigation({tab,go,live,presenting,reset,open,create,edit,find,launch,configure,report,roster}:Props){
+  const updates=useUpdates(presenting)
   const [active,setActive]=useState(-1)
   const bar=useRef<HTMLDivElement>(null)
   const [help,showHelp]=useState(false)
@@ -64,6 +67,7 @@ export function Navigation({tab,go,live,reset,open,create,edit,find,launch,confi
       ['Ir para Bíblia',BookOpen,()=>launch('Bíblia'),'F7'],
       ['Áudio, vídeo e YouTube',GalleryHorizontalEnd,()=>launch('Mídia')],
       ['Controle remoto e OBS',Radio,()=>launch('Rede e OBS')],
+      ['Verificar atualizações',RefreshCw,updates.manual],
       ['Teclas de atalho',Keyboard,()=>showHelp(true)]
     ]]
   ]
@@ -137,11 +141,13 @@ export function Navigation({tab,go,live,reset,open,create,edit,find,launch,confi
       </button>
       <button aria-pressed={tab==='Bíblia'} onClick={bible}><BookOpen/>Bíblia</button>
       <ReturnPanels/>
+      {updates.badge}
       {tab!=='Bíblia'&&<button className="restore" title="Restaurar painéis e tamanhos padrão" onClick={reset}>
         <RotateCcw/>Restaurar layout</button>}
       <button className="shortcuts" aria-label="Atalhos" title="Teclas de atalho" onClick={()=>showHelp(true)}>
         <Keyboard/><span>Atalhos</span></button>
     </nav>
+    {updates.dialog}
     {help&&<Floating title="Teclas de atalho" close={()=>showHelp(false)} width={440} height={550}>
       <section className="keys">
       {Object.entries({'Ctrl+1':'Nova música','Ctrl+F':'Buscar música','F7':'Ir para Bíblia',

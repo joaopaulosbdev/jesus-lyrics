@@ -177,9 +177,19 @@ Baixe o [Jesus Lyrics para Windows x64 e Debian amd64](https://github.com/joaopa
 
 A pasta [release](./release/) contém a documentação e os [hashes](./release/SHA256SUMS.txt) dos instaladores originais da versão 0.1.0. Os instaladores ficam fora do repositório. Para gerar um pacote com o código atual, siga as instruções de [execução](#executar) e use `npm run tauri build` no sistema de destino.
 
+### Atualizações pelo aplicativo
+
+A partir da versão 0.2.2, o painel instalado consulta a versão estável mais recente no GitHub ao abrir. Se houver uma versão nova, aparece o botão **Atualizar** no painel do operador. A consulta usa a internet e não envia a biblioteca. O programa continua funcionando offline. Para consultar novamente, use **Ferramentas → Verificar atualizações**.
+
+1. Clique em **Baixar atualização**. O programa busca o pacote de Windows x64 ou Debian amd64 da release oficial e compara o tamanho e a soma SHA-256 com os dados fornecidos pelo GitHub.
+2. Para adiar, escolha **Agora não**. Salve suas edições e sua playlist, encerre a projeção de conteúdo e feche as janelas de edição. Faça um backup completo antes de atualizar.
+3. Clique em **Instalar e reiniciar**. O Windows abre o instalador de atualização. O Debian pede autorização pelo sistema com `pkexec` para instalar o pacote com `dpkg`. Se cancelar, você pode tentar de novo pelo menu.
+
+O primeiro upgrade da 0.2.1 ou anterior exige o instalador da 0.2.2 ou posterior. A simulação no navegador não instala programas. Quem publica deve criar uma release estável com tag `vX.Y.Z` e anexar `Jesus-Lyrics_X.Y.Z_windows-x64-setup.exe` e `jesus-lyrics_X.Y.Z_amd64.deb` antes de marcá-la como a mais recente. A verificação de integridade depende do GitHub e não substitui a assinatura digital do editor.
+
 ### Distribuição para Windows
 
-A [Microsoft explica como o SmartScreen avalia downloads](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Os instaladores 0.2.0 e 0.2.1 no GitHub são distribuídos sem assinatura. A soma SHA-256 permite comparar arquivos, mas não identifica o fornecedor.
+A [Microsoft explica como o SmartScreen avalia downloads](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Os instaladores até a 0.2.2 no GitHub são distribuídos sem assinatura. A soma SHA-256 permite comparar arquivos, mas não identifica o fornecedor.
 
 Para a [Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), instale o SDK do Windows e reserve o aplicativo no Partner Center. Use os três valores da página de identidade do produto. Depois de instalar as dependências do projeto e configurar o Rust, execute no PowerShell:
 
