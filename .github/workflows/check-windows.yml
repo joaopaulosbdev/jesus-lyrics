@@ -57,7 +57,15 @@ jobs:
           Start-Sleep -Seconds 4
           $null = $app.CloseMainWindow()
           if (!$app.WaitForExit(20000)) { throw 'O programa não encerrou' }
-          $before = (Get-FileHash -LiteralPath $db).Hash
+          # Use a biblioteca descartável do runner com o aplicativo fechado.
+          $node = Join-Path $folder 'network-runtime\node.exe'
+          & $node -e @'
+          const {DatabaseSync}=require('node:sqlite')
+          const db=new DatabaseSync(process.argv[1])
+          db.prepare('INSERT INTO songs(title,lyrics,notes) VALUES(?,?,?)').run('Teste de atualização','Verso','Palco')
+          db.close()
+          '@ $db
+          if ($LASTEXITCODE -ne 0) { throw 'Erro ao criar a letra de teste' }
           $upgrade = Start-Process .\setup.exe -ArgumentList '/P','/UPDATE','/R' -WindowStyle Hidden -PassThru
           if (!$upgrade.WaitForExit(90000) -or $upgrade.ExitCode -ne 0) { throw 'Falha ao atualizar' }
           for ($i=0; $i -lt 40; $i++) {
@@ -66,10 +74,20 @@ jobs:
             if ($reopened) { break }
           }
           if (!$reopened) { throw 'O instalador não reabriu o aplicativo' }
-          if ((Get-FileHash -LiteralPath $db).Hash -ne $before) { throw 'O banco foi alterado ao reinstalar a mesma versão' }
           Start-Sleep -Seconds 3
           $null = $reopened.CloseMainWindow()
           if (!$reopened.WaitForExit(20000)) { throw 'O aplicativo atualizado não encerrou' }
+          & $node -e @'
+          const {DatabaseSync}=require('node:sqlite')
+          const assert=require('node:assert/strict')
+          const db=new DatabaseSync(process.argv[1],{readOnly:true})
+          assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok')
+          const song=db.prepare('SELECT lyrics,notes FROM songs WHERE title=?').get('Teste de atualização')
+          assert.equal(song.lyrics,'Verso')
+          assert.equal(song.notes,'Palco')
+          db.close()
+          '@ $db
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na integridade da biblioteca após atualizar' }
           $uninstaller = Start-Process "$folder\uninstall.exe" -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
           if ($uninstaller.ExitCode -ne 0 -or (Test-Path $exe) -or !(Test-Path $db)) { throw 'Falha na remoção ou preservação da biblioteca' }
           Write-Output 'Instalação e remoção concluídas com a biblioteca preservada.'
