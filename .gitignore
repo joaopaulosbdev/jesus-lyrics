@@ -20,6 +20,10 @@ release/*.exe
 release/*.deb
 release/*.AppImage
 release/*.msi
+release/*.msix
+release/*.msixupload
+*.p7b
+*.pvk
 release/*.rpm
 src-tauri/network-runtime/
 .build-tools/

@@ -1,8 +1,8 @@
 import {test,expect,type Page} from '@playwright/test'
 
 const saturday=new Date(2026,2,7,18,59)
-async function open(page:Page){
-  await page.clock.setFixedTime(saturday)
+async function open(page:Page,now=saturday){
+  await page.clock.setFixedTime(now)
   await page.goto('/')
   await page.getByRole('button',{name:'Editar',exact:true}).click()
   await page.getByRole('menuitem',{name:'Eventos semanais',exact:true}).click()
@@ -14,6 +14,42 @@ async function schedule(page:Page,title:string,day:string,time:string,image='src
   await page.getByLabel('Papel de parede do evento').setInputFiles(image)
   await page.getByRole('button',{name:'Salvar evento'}).click()
 }
+
+test('cadastro às 10h39 ativa o evento de hoje às 10h e mantém o mais recente ao reabrir',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('jesus-lyrics.projection.v1',JSON.stringify({wallpaper:'black'})))
+  await open(page,new Date(2026,11,23,10,39))
+  await schedule(page,'Hoje','3','10:00','network/public/192x192.png')
+  await expect(page.getByText('Fundo atual · Hoje')).toBeVisible()
+  await expect(page.locator('.output img')).toBeVisible()
+  await page.getByRole('button',{name:'Editar Hoje',exact:true}).click()
+  await page.getByLabel('Papel de parede do evento').setInputFiles('src-tauri/icons/icon.png')
+  await page.getByRole('button',{name:'Salvar evento'}).click()
+  await expect(page.locator('.output img')).toHaveJSProperty('naturalWidth',512)
+  await schedule(page,'Anterior','3','09:00')
+  await expect(page.getByText('Anterior',{exact:true})).toBeVisible()
+  await schedule(page,'Próximo','4','08:00','network/public/192x192.png')
+  await expect(page.getByText('Próximo',{exact:true})).toBeVisible()
+  await expect(page.getByText('Fundo atual · Hoje')).toBeVisible()
+  await page.clock.setFixedTime(new Date(2026,11,24,7,59))
+  await page.reload()
+  const popup=page.waitForEvent('popup')
+  await page.getByText('Abrir projeção').click()
+  const image=(await popup).locator('main img')
+  await expect(image).toHaveJSProperty('naturalWidth',512)
+  await page.clock.setFixedTime(new Date(2026,11,24,8,0))
+  await expect(image).toHaveJSProperty('naturalWidth',192)
+})
+
+test('editar um horário futuro para mais cedo hoje ativa o fundo sem antecipar a semana anterior',async({page})=>{
+  await open(page,new Date(2026,11,23,10,39))
+  await schedule(page,'Reunião','3','11:00')
+  await expect(page.getByText('Reunião',{exact:true})).toBeVisible()
+  await expect(page.getByText('Nenhum evento iniciado')).toBeVisible()
+  await page.getByRole('button',{name:'Editar Reunião'}).click()
+  await page.getByLabel('Horário do evento').fill('09:00')
+  await page.getByRole('button',{name:'Salvar evento'}).click()
+  await expect(page.getByText('Fundo atual · Reunião')).toBeVisible()
+})
 
 test('agenda semanal troca o fundo na hora local, persiste e respeita apresentação e tela preta',async({page})=>{
   await open(page)

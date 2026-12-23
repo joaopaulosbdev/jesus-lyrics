@@ -98,7 +98,7 @@ O relógio usa a hora local do computador em formato de 24 horas. Ele continua v
 ## Eventos semanais
 
 1. Abra **Editar → Eventos semanais**, informe o nome, o dia da semana e o horário local. Escolha uma imagem PNG, JPEG ou WebP de até 16 MB e clique em **Salvar evento**. Cada horário do mesmo dia aceita um único evento.
-2. Abra a projeção normalmente. A partir do primeiro horário agendado após o cadastro, o fundo permanece disponível até o próximo evento, inclusive na virada da semana. Se o programa estava fechado, a agenda identifica o evento mais recente ao iniciar. Com eventos cadastrados, a primeira música fica preparada para seleção.
+2. Abra a projeção normalmente. Se cadastrar hoje um evento de hoje cujo horário já passou, a imagem entra ao salvar, desde que nenhum evento mais recente tenha começado. O fundo permanece até o próximo evento, inclusive na virada da semana. Ao reabrir o programa, a agenda recupera o evento vigente.
 3. Use **Projetar** ou dê dois cliques na música para apresentar. A troca de evento não interrompe o conteúdo. Use **Esc** para retirar a música ou **Voltar ao fundo** para encerrar a exibição e mostrar a imagem vigente. **Limpar texto** também revela o fundo quando não há mídia em reprodução. **Tela preta** tem prioridade.
 
 A agenda fica no SQLite. No desktop, o programa copia as imagens para a subpasta `eventos` da pasta de dados indicada no cadastro. Ao fazer backup, inclua essa pasta e o banco. A simulação no navegador usa armazenamento local próprio. Editar ou excluir o cadastro preserva os arquivos de imagem.
@@ -176,6 +176,26 @@ O texto aparece na faixa inferior com fundo transparente. A fonte não possui co
 Baixe o [Jesus Lyrics para Windows x64 e Debian amd64](https://github.com/joaopaulosbdev/jesus-lyrics/releases/latest). Antes de atualizar, salve uma cópia da biblioteca e feche o programa. Os pacotes são distribuídos sem assinatura digital. Confira a soma SHA-256 publicada com cada versão.
 
 A pasta [release](./release/) contém a documentação e os [hashes](./release/SHA256SUMS.txt) dos instaladores originais da versão 0.1.0. Os instaladores ficam fora do repositório. Para gerar um pacote com o código atual, siga as instruções de [execução](#executar) e use `npm run tauri build` no sistema de destino.
+
+### Distribuição para Windows
+
+A [Microsoft explica como o SmartScreen avalia downloads](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). Os instaladores 0.2.0 e 0.2.1 no GitHub são distribuídos sem assinatura. A soma SHA-256 permite comparar arquivos, mas não identifica o fornecedor.
+
+Para a [Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), instale o SDK do Windows e reserve o aplicativo no Partner Center. Use os três valores da página de identidade do produto. Depois de instalar as dependências do projeto e configurar o Rust, execute no PowerShell:
+
+```powershell
+npm run windows:store -- -IdentityName "NOME_DO_PACOTE" -Publisher "CN=IDENTIFICADOR" -PublisherDisplayName "NOME_DO_EDITOR"
+```
+
+Envie o arquivo MSIX de `release/` ao Partner Center. Ele só deve ser distribuído pela loja após certificação. O aplicativo usa `runFullTrust` para abrir janelas de projeção, ler arquivos locais e iniciar o processo auxiliar do controle remoto e do OBS. Valide o WebView2 e faça backup antes de migrar entre instalações. Para conferir o empacotamento sem publicar, use `npm run windows:store -- -Check` com a compilação local atual.
+
+Para distribuição direta pelo GitHub, o comando abaixo usa um certificado público de assinatura de código instalado no repositório pessoal do usuário atual. Use a impressão digital do certificado e o endereço de carimbo de tempo RFC 3161 fornecido pela autoridade certificadora. A chave privada permanece fora do projeto.
+
+```powershell
+npm run windows:signed -- -Thumbprint "IMPRESSAO_DIGITAL" -TimestampUrl "URL_DA_AUTORIDADE"
+```
+
+O comando confere as assinaturas e os carimbos do aplicativo e do instalador antes de copiar o arquivo `*-signed-setup.exe` para `release/`. Publique em uma nova versão com as somas atualizadas. Downloads recentes ainda podem exibir um aviso até acumularem reputação.
 
 ## Executar
 

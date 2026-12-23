@@ -58,7 +58,7 @@ export function Events({events,current,update}:Props){
   }
   return <section className="panel">
     <h1>Eventos semanais</h1>
-    <p>O fundo entra no horário local e permanece até o próximo evento. Letras e mídias têm prioridade.</p>
+    <p>Vale o evento mais recente até o início do próximo. Se o horário de hoje já passou, o fundo entra ao salvar. Letras e mídias têm prioridade.</p>
     <strong>{current?'Fundo atual · '+current.name:'Nenhum evento iniciado'}</strong>
     <form onSubmit={e=>{e.preventDefault();void save()}}>
       <fieldset disabled={busy} className="grid gap-3 min-w-0">

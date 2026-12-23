@@ -29,7 +29,10 @@ export function useSchedule(events:WeeklyEvent[]){
     start.setHours(hour,minutes,0,0)
     if(start.getTime()>now) start.setDate(start.getDate()-7)
     const stamp=start.getTime()
-    if(stamp>=event.since&&stamp>last){
+    // Inclui horários já passados no dia do cadastro, inclusive em agendas antigas.
+    // Eventos futuros não podem ativar a ocorrência da semana anterior.
+    const firstDay=new Date(event.since).setHours(0,0,0,0)
+    if(stamp>=firstDay&&stamp>last){
       last=stamp
       current=event
     }

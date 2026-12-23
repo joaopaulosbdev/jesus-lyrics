@@ -1,10 +1,12 @@
 {
   "name": "jesus-lyrics",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
     "network:build": "node network/build.mjs",
+    "windows:store": "powershell.exe -NoProfile -File packaging/store.ps1",
+    "windows:signed": "powershell.exe -NoProfile -File packaging/signed.ps1",
     "dev": "vite --port 1420 --strictPort",
     "check": "tsc --noEmit && vite build",
     "test": "node --test src/database/schema.spec.ts network/auth.spec.ts && playwright test",
